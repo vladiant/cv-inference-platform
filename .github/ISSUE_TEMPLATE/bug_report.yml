@@ -1,0 +1,108 @@
+name: Bug report
+description: Report something that is broken or behaves unexpectedly
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug. Please search
+        [existing issues](https://github.com/vladiant/cv-inference-platform/issues) first.
+        Redact secrets, tokens, connection strings, and personal data from any logs you paste.
+  - type: dropdown
+    id: component
+    attributes:
+      label: Affected service / component
+      description: Which part of the pipeline is misbehaving?
+      multiple: true
+      options:
+        - ingestion (FastAPI)
+        - worker (Python event consumer)
+        - cv-inference-cpp (C++ / OpenCV / gRPC)
+        - results-api (FastAPI)
+        - Redis / Stream
+        - PostgreSQL
+        - MinIO / object storage
+        - docker-compose / local stack
+        - Kubernetes / Helm / HPA
+        - Build / CI
+        - Other / not sure
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear description of the actual behavior.
+      placeholder: When I upload an image, the worker never moves the record to done.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: The smallest set of steps, requests, or commands that triggers the bug.
+      placeholder: |
+        1. docker-compose up
+        2. POST an image to the ingestion endpoint
+        3. Poll results-api for the image id
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      description: Value from the VERSION file, a release tag, or a commit hash.
+      placeholder: 1.0.2 or 1a2b3c4
+    validations:
+      required: true
+  - type: dropdown
+    id: deployment
+    attributes:
+      label: How are you running it?
+      options:
+        - docker-compose
+        - Kubernetes
+        - Running a single service locally
+        - Other
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      multiple: true
+      options:
+        - Linux
+        - macOS
+        - Windows
+        - Other
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment details
+      description: Relevant versions, e.g. Python, OpenCV, C++ compiler, Docker / Compose, Kubernetes, Redis, PostgreSQL.
+      render: shell
+      placeholder: |
+        Python: 3.11
+        Docker: 24.0.7, Compose v2.21
+        OpenCV (cv-inference-cpp): 4.x
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or error output
+      description: Relevant service logs or a stack trace. Pasted automatically into a code block — redact secrets first.
+      render: shell
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and did not find a duplicate.
+          required: true
+        - label: I removed secrets and personal data from the logs above.
+          required: true
